@@ -1,0 +1,8 @@
+glossary_tooltip.admin:
+  title: 'Glossary'
+  description: 'Glossary terms management'
+  route_name: entity.glossary_tooltip_term.collection
+  parent: system.admin_content
+  weight: 20
+  requirements:
+    _permission: 'administer glossary tooltip terms'

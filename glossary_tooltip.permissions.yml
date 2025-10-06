@@ -1,0 +1,4 @@
+administer glossary tooltip terms:
+  title: 'Administer glossary terms'
+  description: 'Create/edit/delete terms for the glossary.'
+  restrict: true

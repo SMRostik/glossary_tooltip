@@ -1,0 +1,29 @@
+<?php
+
+use Drupal\Core\Entity\EntityInterface;
+use Drupal\Core\Entity\Display\EntityViewDisplayInterface;
+
+function glossary_tooltip_entity_view(array &$build, EntityInterface $entity, EntityViewDisplayInterface $display, $view_mode) {
+  if ($entity->getEntityTypeId() !== 'node') {
+    return;
+  }
+
+  if (isset($build['body'][0])) {
+    $build['body'][0]['#post_render'][] = [\Drupal\glossary_tooltip\Render\GlossaryPostRender::class, 'postRender'];
+
+    $build['#attached']['library'][] = 'glossary_tooltip/highlight';
+    $build['#attached']['library'][] = 'glossary_tooltip/tooltip'; 
+
+    $build['#cache']['tags'][] = 'glossary_tooltip_term_list';
+    $build['#cache']['tags'][] = 'taxonomy_term_list';
+    $build['#cache']['tags'][] = 'taxonomy_term_list:glossary';
+  }
+}
+
+// function glossary_tooltip_page_attachments(array &$attachments) {
+//   if (\Drupal::routeMatch()->getRouteName() === 'entity.node.canonical') {
+//     $attachments['#attached']['library'][] = 'glossary_tooltip/highlight';
+//     $attachments['#attached']['library'][] = 'glossary_tooltip/tooltip';
+//     $attachments['#cache']['contexts'][] = 'user.roles';
+//   }
+// }

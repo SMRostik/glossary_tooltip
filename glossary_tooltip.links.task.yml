@@ -1,0 +1,7 @@
+glossary_tooltip.collection_tab:
+  route_name: entity.glossary_tooltip_term.collection
+  title: 'Glossary'
+  base_route: system.admin_content
+  weight: 20
+  requirements:
+    _permission: 'administer glossary tooltip terms'

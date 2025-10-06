@@ -1,0 +1,17 @@
+highlight:
+  css:
+    theme:
+      css/glossary_tooltip.css: {}
+
+tooltip:
+  css:
+    theme:
+      https://code.jquery.com/ui/1.14.1/themes/base/jquery-ui.css: { type: external }
+      css/glossary_tooltip.tooltip.css: {}
+  js:
+    https://code.jquery.com/ui/1.14.1/jquery-ui.min.js: { type: external, minified: true }
+    js/glossary_tooltip.tooltip.js: {}
+  dependencies:
+    - core/jquery
+    - core/drupal
+    - core/once  

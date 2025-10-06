@@ -1,0 +1,75 @@
+.ui-tooltip, .arrow:after {
+  background: #2d7a78; 
+  border: none;
+}
+
+.ui-tooltip {
+  padding: 14px 18px;
+  color: #fff;
+  border-radius: 12px;
+  font: 400 15px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  box-shadow: 0 4px 12px rgba(0,0,0,.25);
+  z-index: 10050;
+  max-width: 320px;
+}
+
+.glossary-tooltip-content {
+  display: grid;
+  gap: 10px;
+}
+.glossary-tooltip-text {
+  white-space: normal;
+  word-break: break-word;
+  overflow: hidden;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;   
+  -webkit-box-orient: vertical;
+}
+.glossary-tooltip-actions {
+  text-align: left;
+}
+.glossary-tooltip-more {
+  color: #fff;
+  font-weight: 600;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+.glossary-tooltip-more:hover {
+  text-decoration: underline;
+}
+
+.glossary-tooltip-more::after {
+  content: "↗";
+  font-size: 0.9em;
+}
+
+.arrow {
+  width: 40px;
+  height: 20px;
+  overflow: hidden;
+  position: absolute;
+  left: 50%;
+  margin-left: -20px;
+  bottom: -20px;
+}
+.arrow.top {
+  top: -20px;
+  bottom: auto;
+}
+.arrow:after {
+  content: "";
+  position: absolute;
+  left: 8px;
+  top: -12px;
+  width: 24px;
+  height: 24px;
+  transform: rotate(45deg);
+  background: #2d7a78;
+  box-shadow: -3px -3px 6px rgba(0,0,0,.15);
+}
+.arrow.top:after {
+  bottom: -12px;
+  top: auto;
+}

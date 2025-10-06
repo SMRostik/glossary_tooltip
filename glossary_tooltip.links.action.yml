@@ -1,0 +1,5 @@
+glossary_tooltip.add_term_action:
+  route_name: entity.glossary_tooltip_term.add_form
+  title: 'Add glossary term'
+  appears_on:
+    - entity.glossary_tooltip_term.collection

@@ -1,0 +1,35 @@
+<?php
+
+/**
+ * @file
+ * Install, update and uninstall functions for the glossary_tooltip module.
+ */
+
+/**
+ * Implements hook_install().
+ */
+function glossary_tooltip_install() {
+  $storage = \Drupal::entityTypeManager()->getStorage('glossary_tooltip_term');
+
+  $terms = [
+    ['word' => 'Algorithm', 'definition' => 'A step-by-step procedure to solve a problem or perform a task.'],
+    ['word' => 'API', 'definition' => 'Application Programming Interface, a set of functions and rules that allow software applications to communicate.'],
+    ['word' => 'Cache', 'definition' => 'A temporary storage area that stores frequently accessed data for quick retrieval.'],
+    ['word' => 'Database', 'definition' => 'An organized collection of structured information or data, typically stored electronically.'],
+    ['word' => 'Drupal', 'definition' => 'An open-source content management system (CMS) written in PHP.'],
+    ['word' => 'Entity', 'definition' => 'A structured piece of data in Drupal, such as a node, user, or custom entity.'],
+    ['word' => 'JSON', 'definition' => 'JavaScript Object Notation, a lightweight data-interchange format.'],
+    ['word' => 'Module', 'definition' => 'A package of code that extends Drupal’s functionality.'],
+    ['word' => 'Node', 'definition' => 'A piece of content in Drupal, such as an article or a page.'],
+    ['word' => 'SQL', 'definition' => 'Structured Query Language, a standard programming language for managing relational databases.'],
+  ];
+
+  foreach ($terms as $data) {
+    $entity = $storage->create([
+      'word' => $data['word'],
+      'definition' => $data['definition'],
+      'status' => 1,
+    ]);
+    $entity->save();
+  }
+}

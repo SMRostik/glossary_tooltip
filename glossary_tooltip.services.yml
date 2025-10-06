@@ -1,0 +1,6 @@
+# services:
+#   glossary_tooltip.response_subscriber:
+#     class: Drupal\glossary_tooltip\EventSubscriber\GlossaryTooltipResponseSubscriber
+#     arguments: ['@entity_type.manager']
+#     tags:
+#       - { name: event_subscriber }
